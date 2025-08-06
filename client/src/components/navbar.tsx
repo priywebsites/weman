@@ -41,31 +41,31 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-8">
             <button
               onClick={() => scrollToSection("about")}
-              className="hover:text-purple-400 transition-all duration-300 hover:scale-105"
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("services")}
-              className="hover:text-purple-400 transition-all duration-300 hover:scale-105"
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
             >
               Services
             </button>
             <button
               onClick={() => scrollToSection("reviews")}
-              className="hover:text-purple-400 transition-all duration-300 hover:scale-105"
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
             >
               Reviews
             </button>
             <button
               onClick={() => scrollToSection("portfolio")}
-              className="hover:text-purple-400 transition-all duration-300 hover:scale-105"
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
             >
               Our Work
             </button>
             <button
               onClick={() => scrollToSection("location")}
-              className="hover:text-purple-400 transition-all duration-300 hover:scale-105"
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
             >
               Find Us
             </button>

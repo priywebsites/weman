@@ -2,11 +2,12 @@
 
 ## Overview
 
-This is a modern, premium barbershop website for WeMen Styles Barbershop located in Anaheim, California. The application is built as a full-stack web application featuring a React frontend with a sophisticated animated UI and an Express.js backend. The website showcases the barbershop's services, location, reviews, and portfolio with a luxury aesthetic using black, white, gray color schemes with blue accents.
+This is a modern, premium barbershop website for WeMen Styles Barbershop located in Anaheim, California. The application is built as a full-stack web application featuring a React frontend with a sophisticated animated UI and an Express.js backend. The website showcases the barbershop's services, location, reviews, and portfolio with a masculine luxury aesthetic using primarily black, white, and gray color schemes with minimal blue accents (no purple/feminine colors).
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Color scheme preference: Masculine barbershop aesthetic - black, white, gray with minimal blue accents only. No purple, pink, or feminine colors.
 
 ## System Architecture
 
