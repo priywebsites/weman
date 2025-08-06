@@ -1,0 +1,173 @@
+Create a highly modern, highly premium, and highly animated website for a luxury barbershop.
+Use only black, white, and gray color schemes with occasional modern blue accents.
+Emphasize animations, gradient backgrounds, and an ultra-premium glossy feel across all sections.
+
+📍 Business Information
+Name: WeMen Styles Barbershop
+
+Address: 1775 W Lincoln Ave STE A, Anaheim, CA 92801, United States
+
+Phone: +1 714‑829‑4692 (tel:+17148294692)
+
+Google Maps: https://www.google.com/maps/place/WeMen+Styles+Barbershop+%D8%AD%D9%84%D8%A7%D9%82+%D8%B9%D8%B1%D8%A8%D9%8A%E2%80%AD/@33.8328874,-117.9452986,17z
+
+Business Hours:
+
+Monday: 11 a.m.–8 p.m.
+
+Tuesday: 11 a.m.–8 p.m.
+
+Wednesday: 11 a.m.–8 p.m.
+
+Thursday: 11 a.m.–8 p.m.
+
+Friday: 11 a.m.–8 p.m.
+
+Saturday: 11 a.m.–8 p.m.
+
+Sunday: 11 a.m.–8 p.m.
+
+Include an automated "Open Now" / "Closed Now" indicator that updates live based on the current time in Anaheim, California.
+
+🔗 Navbar
+Glossy black/navy transparent background with glowing gradient overlay.
+
+Sections: About, Services, Reviews, Our Work, Find Us, Book Now.
+
+Animated hover effects (brighten + underline swipe).
+
+Shrinks and glows on scroll.
+
+Right-aligned “Book Now” button (rounded, glowing modern blue).
+
+🎯 Hero Section
+Background: animated gradient (black to dark gray with subtle blue accents).
+
+Large animated title:
+
+mathematica
+Copy
+Edit
+WeMen Styles Barbershop  
+“Your Style. Your Identity.”
+Address and phone under title.
+
+Rounded Book Now button below, pulsing glow, linked to tel:+17148294692.
+
+👑 About Section
+Gradient BG (charcoal → slate gray).
+
+Slide-in animated paragraph:
+
+"At WeMen Styles Barbershop, we're not just barbers—we're artists of style and precision. Offering top-tier service in Anaheim, our team delivers professional grooming with a cultural touch and modern edge."
+
+Icon animations (scissors, fade combs, razor) zoom-in or bounce.
+
+✂️ Services Section
+Gradient (gray → black with subtle blue edge).
+
+Cards for each service (flip on hover):
+
+Men’s Haircut – Clean fades, shape-ups, and styling
+
+Beard Trimming – Detailed shaping with sharp lines
+
+Hair Designs – Custom cuts and precision styles
+
+Kids' Cuts – Fresh styles for all ages
+
+Each card animates into view with slight delays.
+
+Rounded Book Now button at bottom.
+
+🌟 Reviews Section
+Gradient (black → dark gray).
+
+Title: “What Our Clients Say” with glowing underline.
+
+Auto-sliding carousel with 4 animated cards:
+
+⭐⭐⭐⭐⭐ "Barbers here actually listen to what you want."
+
+⭐⭐⭐⭐⭐ "Real clean cuts, super chill atmosphere."
+
+⭐⭐⭐⭐⭐ "They’re precise and professional — I keep coming back."
+
+⭐⭐⭐⭐⭐ "Finally found my go-to spot in Anaheim!"
+
+Each review animates into view and cycles every few seconds.
+
+💈 Our Work Section
+Gradient BG (gray → steel gray).
+
+Grid of 4 images (use placeholders or actual cut photos).
+
+Hover effect: each image scales slightly + shows overlay label:
+
+"Low Fade", "Custom Design", "Line Up", "Youth Cut"
+
+Images fade in on load with zoom-in effect.
+
+📌 Find Us + Hours Section
+Gradient (gray → black).
+
+Animated map pin icon + embedded Google Map:
+Google Maps Location →
+
+Clock icon: when clicked or hovered, shows full hours list.
+
+Live status indicator:
+
+OPEN NOW (in green) or CLOSED (in red), based on Anaheim’s current time.
+
+Address + phone shown again below map.
+
+📞 Book Now Integration
+Include 3 rounded "Book Now" buttons across the site:
+
+In hero section
+
+In services section
+
+Floating button on bottom-right (stays fixed while scrolling)
+
+All buttons:
+
+Rounded, glowing on hover
+
+Link to: tel:+17148294692
+
+🔻 Footer
+Gradient (black → dark gray).
+
+Left: Quick Links (About, Services, Reviews, Our Work, Find Us)
+
+Center: Contact Info (Address + Phone)
+
+Right: Social icons (Instagram, TikTok) in white with blue glow on hover
+
+Copyright:
+
+css
+Copy
+Edit
+© 2025 WeMen Styles Barbershop – All Rights Reserved.
+🎨 Global Style & Animation
+Heavy use of animation:
+
+Smooth scroll transitions
+
+Fade-ins, zoom-ins, slide-ins on scroll
+
+Hover animations for all buttons, cards, icons
+
+Scroll-triggered parallax effects
+
+Glowing borders and accent strokes using blue
+
+All backgrounds are gradients — NO solid fills.
+
+Consistent use of rounded corners on all interactive elements.
+
+Light use of modern blue to accent CTAs and key highlights.
+
