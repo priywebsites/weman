@@ -283,6 +283,21 @@
     transform: rotateY(180deg);
   }
 
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes slide-in-right {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
   .status-open {
     color: hsl(142, 76%, 36%);
     text-shadow: 0 0 10px hsla(142, 76%, 36%, 0.5);

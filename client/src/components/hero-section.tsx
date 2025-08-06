@@ -71,15 +71,20 @@ export default function HeroSection() {
           transition={{ duration: 1.2, delay: 1.2, ease: "backOut" }}
           href="tel:+17148294692"
           className="inline-block bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-12 py-5 rounded-full text-xl font-bold transition-all duration-500 glowing-border"
-          style={{ animation: "pulse-glow 2s ease-in-out infinite, float 6s ease-in-out infinite 2s" }}
+          style={{ animation: "pulse-glow 2s ease-in-out infinite, float 6s ease-in-out infinite 2s, bounce-subtle 3s ease-in-out infinite 1s" }}
           whileHover={{ 
-            scale: 1.15, 
-            rotate: 3,
-            boxShadow: "0 0 50px rgba(59, 130, 246, 0.6), 0 0 100px rgba(59, 130, 246, 0.3)" 
+            scale: 1.2, 
+            rotate: 5,
+            y: -10,
+            boxShadow: "0 0 60px rgba(59, 130, 246, 0.7), 0 0 120px rgba(59, 130, 246, 0.4)" 
           }}
-          whileTap={{ scale: 0.95 }}
+          whileTap={{ scale: 0.9, rotate: -2 }}
         >
-          <i className="fas fa-cut mr-3"></i>
+          <motion.i 
+            className="fas fa-cut mr-3"
+            animate={{ rotate: [0, 15, -15, 0] }}
+            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+          />
           Book Your Cut Now
         </motion.a>
       </div>
