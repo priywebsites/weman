@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import logoImage from "@assets/cropped_circle_image (2)_1754520794367.png";
 
 export default function AboutSection() {
   const ref = useRef(null);
@@ -59,7 +60,7 @@ export default function AboutSection() {
               animation: `wave ${8 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 2}s`
             }}
           >
-            <div className="w-16 h-16 border-2 border-blue-400 rotate-45 rounded-lg"></div>
+            <div className="w-16 h-16 border-2 border-purple-400 rotate-45 rounded-lg"></div>
           </motion.div>
         ))}
       </div>
@@ -70,15 +71,25 @@ export default function AboutSection() {
           animate={isInView ? "visible" : "hidden"}
           className="text-center mb-16"
         >
-          <motion.h2
-            variants={itemVariants}
-            className="text-5xl font-black mb-8 hero-title-gradient"
-          >
-            About Our Craft
-          </motion.h2>
+          <div className="flex flex-col items-center gap-6 mb-8">
+            <motion.img
+              variants={itemVariants}
+              src={logoImage}
+              alt="WeMen Styles Logo"
+              className="w-24 h-24 object-contain"
+              whileHover={{ rotate: 360, scale: 1.1 }}
+              transition={{ duration: 0.6 }}
+            />
+            <motion.h2
+              variants={itemVariants}
+              className="text-5xl font-black hero-title-gradient"
+            >
+              About Our Craft
+            </motion.h2>
+          </div>
           <motion.div
             variants={itemVariants}
-            className="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-400 mx-auto rounded-full"
+            className="w-24 h-1 bg-gradient-to-r from-purple-500 to-purple-400 mx-auto rounded-full"
           ></motion.div>
         </motion.div>
         
@@ -110,7 +121,7 @@ export default function AboutSection() {
                 style={{ animation: isInView ? "float 6s ease-in-out infinite" : "none" }}
               >
                 <motion.i 
-                  className="fas fa-cut text-5xl text-blue-400 mb-4 block"
+                  className="fas fa-cut text-5xl text-purple-400 mb-4 block"
                   whileHover={{ rotate: 360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
@@ -124,7 +135,7 @@ export default function AboutSection() {
                 style={{ animation: isInView ? "float 6s ease-in-out infinite 2s" : "none" }}
               >
                 <motion.i 
-                  className="fas fa-spa text-5xl text-blue-400 mb-4 block"
+                  className="fas fa-spa text-5xl text-purple-400 mb-4 block"
                   whileHover={{ rotate: -360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
@@ -138,7 +149,7 @@ export default function AboutSection() {
                 style={{ animation: isInView ? "float 6s ease-in-out infinite 4s" : "none" }}
               >
                 <motion.i 
-                  className="fas fa-crown text-5xl text-blue-400 mb-4 block"
+                  className="fas fa-crown text-5xl text-purple-400 mb-4 block"
                   whileHover={{ rotate: 360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
