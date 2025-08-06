@@ -68,7 +68,24 @@ export default function PortfolioSection() {
 
   return (
     <section id="portfolio" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-gray-700"></div>
+      <div className="absolute inset-0 premium-gradient-2"></div>
+      
+      {/* Dynamic background patterns */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute opacity-10"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animation: `morphing-gradient ${12 + Math.random() * 6}s ease-in-out infinite ${Math.random() * 4}s`
+            }}
+          >
+            <div className="w-8 h-8 bg-blue-400 transform rotate-45"></div>
+          </motion.div>
+        ))}
+      </div>
       <div className="relative z-10 max-w-5xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2

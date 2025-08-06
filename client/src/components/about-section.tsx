@@ -45,7 +45,24 @@ export default function AboutSection() {
 
   return (
     <section id="about" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black"></div>
+      <div className="absolute inset-0 premium-gradient-2"></div>
+      
+      {/* Floating geometric shapes */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(8)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute opacity-10"
+            style={{
+              left: `${20 + Math.random() * 60}%`,
+              top: `${20 + Math.random() * 60}%`,
+              animation: `wave ${8 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 2}s`
+            }}
+          >
+            <div className="w-16 h-16 border-2 border-blue-400 rotate-45 rounded-lg"></div>
+          </motion.div>
+        ))}
+      </div>
       <div className="relative z-10 max-w-6xl mx-auto px-4">
         <motion.div
           variants={containerVariants}

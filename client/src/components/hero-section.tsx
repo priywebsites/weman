@@ -1,25 +1,48 @@
 import { motion } from "framer-motion";
+import bgImage from "@assets/bg_1754519807269.png";
 
 export default function HeroSection() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div className="gradient-bg absolute inset-0"></div>
+      <div className="absolute inset-0 premium-gradient-1"></div>
       <div
-        className="absolute inset-0 bg-gradient-to-br from-black/70 to-transparent parallax-bg"
+        className="absolute inset-0 parallax-bg"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080')"
+          backgroundImage: `url('${bgImage}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat"
         }}
       ></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/60 to-black/80"></div>
+      
+      {/* Animated particles */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-20"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animation: `particle-float ${5 + Math.random() * 5}s ease-in-out infinite ${Math.random() * 3}s`
+            }}
+          />
+        ))}
+      </div>
       
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         <motion.h1
           initial={{ opacity: 0, y: 100, scale: 0.8, rotateX: -30 }}
           animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
           transition={{ duration: 1.5, delay: 0.3, ease: "backOut" }}
-          className="text-6xl md:text-8xl font-black mb-6 hero-title-gradient leading-tight"
-          style={{ animation: "float 8s ease-in-out infinite 1s" }}
+          className="text-6xl md:text-8xl font-black mb-6 glass-text leading-tight relative"
+          style={{ animation: "float 8s ease-in-out infinite 1s, glass-shine 6s ease infinite" }}
         >
-          WeMen Styles Barbershop
+          <span className="relative">
+            WeMen Styles Barbershop
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 opacity-0" style={{ animation: "shimmer 3s ease infinite" }}></div>
+          </span>
         </motion.h1>
         
         <motion.p

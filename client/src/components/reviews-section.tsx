@@ -10,26 +10,22 @@ export default function ReviewsSection() {
     {
       text: "Barbers here actually listen to what you want.",
       author: "Marcus D.",
-      rating: 5,
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
+      rating: 5
     },
     {
       text: "Real clean cuts, super chill atmosphere.",
       author: "Carlos R.",
-      rating: 5,
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
+      rating: 5
     },
     {
       text: "They're precise and professional — I keep coming back.",
       author: "Ahmed K.",
-      rating: 5,
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
+      rating: 5
     },
     {
       text: "Finally found my go-to spot in Anaheim!",
       author: "David L.",
-      rating: 5,
-      avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
+      rating: 5
     }
   ];
 
@@ -64,7 +60,25 @@ export default function ReviewsSection() {
 
   return (
     <section id="reviews" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800"></div>
+      <div className="absolute inset-0 premium-gradient-1"></div>
+      
+      {/* Animated star particles */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-yellow-400 opacity-20"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              fontSize: `${0.5 + Math.random() * 1}rem`,
+              animation: `particle-float ${6 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 2}s`
+            }}
+          >
+            ⭐
+          </motion.div>
+        ))}
+      </div>
       <div className="relative z-10 max-w-4xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2
@@ -106,11 +120,9 @@ export default function ReviewsSection() {
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <img
-                    src={review.avatar}
-                    alt={review.author}
-                    className="w-20 h-20 rounded-full object-cover border-4 border-blue-400"
-                  />
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 border-4 border-blue-400 flex items-center justify-center">
+                    <i className="fas fa-user text-gray-400 text-2xl"></i>
+                  </div>
                   <motion.div
                     className="absolute -bottom-2 -right-2 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full p-2"
                     whileHover={{ scale: 1.2, rotate: 360 }}

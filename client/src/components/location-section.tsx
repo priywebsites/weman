@@ -11,7 +11,25 @@ export default function LocationSection() {
 
   return (
     <section id="location" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800"></div>
+      <div className="absolute inset-0 premium-gradient-3"></div>
+      
+      {/* Animated map markers */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-blue-400 opacity-20"
+            style={{
+              left: `${20 + Math.random() * 60}%`,
+              top: `${20 + Math.random() * 60}%`,
+              fontSize: `${1 + Math.random() * 2}rem`,
+              animation: `bounce-in ${4 + Math.random() * 3}s ease-in-out infinite ${Math.random() * 2}s`
+            }}
+          >
+            📍
+          </motion.div>
+        ))}
+      </div>
       <div className="relative z-10 max-w-6xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2

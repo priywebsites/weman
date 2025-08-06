@@ -13,7 +13,7 @@ export default function ServicesSection() {
       icon: "fas fa-crown",
       description: "Expert in precision cuts and luxury grooming with years of experience.",
       bookingUrl: "https://booksy.com/en-us/577348_wemen-styles_barber-shop_134788_anaheim/staffer/480070#ba_s=seo",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&face=center"
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&face=center"
     },
     {
       name: "Yamen",
@@ -71,7 +71,22 @@ export default function ServicesSection() {
 
   return (
     <section id="services" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-gray-800"></div>
+      <div className="absolute inset-0 premium-gradient-3"></div>
+      
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-32 h-32 border border-blue-400/20 rounded-full"
+            style={{
+              left: `${10 + Math.random() * 80}%`,
+              top: `${10 + Math.random() * 80}%`,
+              animation: `spiral-in ${10 + Math.random() * 5}s ease-in-out infinite ${Math.random() * 3}s`
+            }}
+          />
+        ))}
+      </div>
       <div className="relative z-10 max-w-4xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2

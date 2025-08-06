@@ -10,7 +10,22 @@ export default function Footer() {
 
   return (
     <footer className="py-16 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black"></div>
+      <div className="absolute inset-0 premium-gradient-1"></div>
+      
+      {/* Footer animation elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 bg-blue-400 rounded-full opacity-30"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animation: `particle-float ${8 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 3}s`
+            }}
+          />
+        ))}
+      </div>
       <div className="relative z-10 max-w-6xl mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <motion.div
