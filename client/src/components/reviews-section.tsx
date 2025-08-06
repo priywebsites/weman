@@ -60,14 +60,14 @@ export default function ReviewsSection() {
 
   return (
     <section id="reviews" className="py-20 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 premium-gradient-1"></div>
+      <div className="absolute inset-0 premium-gradient-3"></div>
       
       {/* Animated particles (no stars) */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-20"
+            className="absolute w-2 h-2 bg-purple-400 rounded-full opacity-30"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -90,7 +90,7 @@ export default function ReviewsSection() {
             initial={{ opacity: 0, width: 0 }}
             animate={isInView ? { opacity: 1, width: "10rem" } : { opacity: 0, width: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
-            className="h-1 bg-gradient-to-r from-blue-500 via-yellow-400 to-blue-500 mx-auto rounded-full"
+            className="h-1 bg-gradient-to-r from-purple-500 via-pink-400 to-purple-500 mx-auto rounded-full"
             style={{ animation: "pulse-glow 2s ease infinite" }}
           ></motion.div>
         </div>
@@ -117,7 +117,7 @@ export default function ReviewsSection() {
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 border-4 border-blue-400 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 border-4 border-purple-400 flex items-center justify-center">
                     <i className="fas fa-user text-gray-400 text-2xl"></i>
                   </div>
                   <motion.div
@@ -147,17 +147,17 @@ export default function ReviewsSection() {
                   </motion.div>
                   
                   <motion.p 
-                    className="text-xl mb-4 italic text-gray-200 leading-relaxed"
+                    className="text-xl mb-4 italic text-gray-800 leading-relaxed font-medium"
                     whileHover={{ scale: 1.02 }}
                   >
                     "{review.text}"
                   </motion.p>
                   
                   <motion.p 
-                    className="text-blue-400 font-bold text-lg"
-                    whileHover={{ scale: 1.05, color: "#60a5fa" }}
+                    className="text-purple-600 font-bold text-lg"
+                    whileHover={{ scale: 1.05 }}
                   >
-                    - {review.author}
+                    — {review.author}
                   </motion.p>
                 </div>
               </div>
@@ -172,14 +172,14 @@ export default function ReviewsSection() {
           className="text-center mt-16"
         >
           <motion.p 
-            className="text-2xl font-bold text-gray-300 mb-6"
+            className="text-2xl font-bold text-gray-800 mb-6"
             whileHover={{ scale: 1.05 }}
           >
             Join hundreds of satisfied clients!
           </motion.p>
           <a
             href="tel:+17148294692"
-            className="inline-block bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-12 py-5 rounded-full text-xl font-bold transition-all duration-500 hover:scale-110 glowing-border"
+            className="inline-block bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 px-12 py-5 rounded-full text-xl font-bold transition-all duration-500 hover:scale-110 glowing-border"
             style={{ animation: "pulse-glow 2s ease infinite" }}
           >
             <i className="fas fa-star mr-3"></i>

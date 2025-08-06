@@ -102,7 +102,7 @@ export default function AboutSection() {
           >
             <motion.p
               variants={itemVariants}
-              className="text-xl leading-relaxed text-gray-200"
+              className="text-xl leading-relaxed text-gray-800 font-medium"
             >
               At WeMen Styles Barbershop, we're not just barbers—we're artists of style and precision. 
               Offering top-tier service in Anaheim, our team delivers professional grooming with a 
@@ -125,7 +125,7 @@ export default function AboutSection() {
                   whileHover={{ rotate: 360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
-                <p className="font-bold text-lg">Precision Cuts</p>
+                <p className="font-bold text-lg text-gray-800">Precision Cuts</p>
               </motion.div>
               <motion.div 
                 custom={1}
@@ -139,7 +139,7 @@ export default function AboutSection() {
                   whileHover={{ rotate: -360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
-                <p className="font-bold text-lg">Premium Care</p>
+                <p className="font-bold text-lg text-gray-800">Premium Care</p>
               </motion.div>
               <motion.div 
                 custom={2}
@@ -153,7 +153,7 @@ export default function AboutSection() {
                   whileHover={{ rotate: 360, scale: 1.2 }}
                   transition={{ duration: 0.5 }}
                 />
-                <p className="font-bold text-lg">Royal Treatment</p>
+                <p className="font-bold text-lg text-gray-800">Royal Treatment</p>
               </motion.div>
             </motion.div>
           </motion.div>
@@ -165,11 +165,11 @@ export default function AboutSection() {
             className="relative"
           >
             <img
-              src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-              alt="Professional barber at work"
+              src="@assets/56_1754521090930.png"
+              alt="WeMen Styles Barbershop Interior"
               className="rounded-3xl shadow-2xl w-full h-auto transform hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-transparent rounded-3xl"></div>
+            <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent rounded-3xl"></div>
           </motion.div>
         </div>
       </div>
