@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import logoImage from "@assets/cropped_circle_image (2)_1754520794367.png";
+import barbershopImage from "@assets/56_1754521090930.png";
 
 export default function AboutSection() {
   const ref = useRef(null);
@@ -165,9 +166,14 @@ export default function AboutSection() {
             className="relative"
           >
             <img
-              src="@assets/56_1754521090930.png"
+              src={barbershopImage}
               alt="WeMen Styles Barbershop Interior"
               className="rounded-3xl shadow-2xl w-full h-auto transform hover:scale-105 transition-transform duration-500"
+              onError={(e) => {
+                console.error('Image failed to load:', e);
+                e.currentTarget.style.display = 'none';
+              }}
+              onLoad={() => console.log('Barbershop image loaded successfully')}
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-transparent rounded-3xl"></div>
           </motion.div>
