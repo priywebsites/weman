@@ -6,6 +6,7 @@ import ReviewsSection from "@/components/reviews-section";
 import PortfolioSection from "@/components/portfolio-section";
 import LocationSection from "@/components/location-section";
 import Footer from "@/components/footer";
+import FloatingBookButton from "@/components/floating-book-button";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <PortfolioSection />
       <LocationSection />
       <Footer />
+      <FloatingBookButton />
     </div>
   );
 }

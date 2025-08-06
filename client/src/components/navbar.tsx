@@ -84,21 +84,8 @@ export default function Navbar() {
             </motion.button>
           </div>
 
-          {/* Mobile Menu Button & Phone Button */}
-          <div className="flex items-center space-x-4">
-            <motion.a
-              href="tel:+17148294692"
-              className="w-12 h-12 bg-white hover:bg-gray-100 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg"
-              whileHover={{ 
-                scale: 1.15, 
-                rotate: 5,
-                boxShadow: "0 0 25px rgba(255, 255, 255, 0.6)" 
-              }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <Phone size={18} className="text-black" />
-            </motion.a>
-
+          {/* Mobile Menu Button */}
+          <div className="flex items-center">
             <motion.button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden w-10 h-10 flex items-center justify-center"
