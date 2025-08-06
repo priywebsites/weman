@@ -1,0 +1,80 @@
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 100);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <motion.nav
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      className={`fixed w-full top-0 z-50 transition-all duration-500 ${
+        scrolled ? "py-2" : "py-4"
+      }`}
+    >
+      <div className="navbar-bg mx-4 rounded-2xl px-6 py-3">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="text-2xl font-bold">
+            <span className="hero-title-gradient">WeMen Styles</span>
+          </div>
+          
+          <div className="hidden md:flex space-x-8">
+            <button
+              onClick={() => scrollToSection("about")}
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
+            >
+              About
+            </button>
+            <button
+              onClick={() => scrollToSection("services")}
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
+            >
+              Services
+            </button>
+            <button
+              onClick={() => scrollToSection("reviews")}
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
+            >
+              Reviews
+            </button>
+            <button
+              onClick={() => scrollToSection("portfolio")}
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
+            >
+              Our Work
+            </button>
+            <button
+              onClick={() => scrollToSection("location")}
+              className="hover:text-blue-400 transition-all duration-300 hover:scale-105"
+            >
+              Find Us
+            </button>
+          </div>
+          
+          <a
+            href="tel:+17148294692"
+            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:scale-105 glowing-border"
+          >
+            Book Now
+          </a>
+        </div>
+      </div>
+    </motion.nav>
+  );
+}
