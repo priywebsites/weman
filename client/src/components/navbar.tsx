@@ -88,16 +88,15 @@ export default function Navbar() {
           <div className="flex items-center space-x-4">
             <motion.a
               href="tel:+17148294692"
-              className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg"
+              className="w-12 h-12 bg-white hover:bg-gray-100 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg"
               whileHover={{ 
                 scale: 1.15, 
                 rotate: 5,
-                boxShadow: "0 0 25px rgba(59, 130, 246, 0.6)" 
+                boxShadow: "0 0 25px rgba(255, 255, 255, 0.6)" 
               }}
               whileTap={{ scale: 0.9 }}
-              style={{ animation: "pulse-glow 4s ease infinite" }}
             >
-              <Phone size={18} />
+              <Phone size={18} className="text-black" />
             </motion.a>
 
             <motion.button
