@@ -13,7 +13,7 @@ export default function ServicesSection() {
       icon: "fas fa-crown",
       description: "Expert in precision cuts and luxury grooming with years of experience.",
       bookingUrl: "https://booksy.com/en-us/577348_wemen-styles_barber-shop_134788_anaheim/staffer/480070#ba_s=seo",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&face=center"
+      avatar: null
     },
     {
       name: "Yamen",
@@ -123,13 +123,23 @@ export default function ServicesSection() {
             >
               <div className="flex flex-col md:flex-row items-center gap-8">
                 <div className="relative">
-                  <motion.img
-                    src={barber.avatar}
-                    alt={barber.name}
-                    className="w-32 h-32 rounded-full object-cover border-4 border-blue-400"
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                    transition={{ duration: 0.3 }}
-                  />
+                  {barber.avatar ? (
+                    <motion.img
+                      src={barber.avatar}
+                      alt={barber.name}
+                      className="w-32 h-32 rounded-full object-cover border-4 border-blue-400"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  ) : (
+                    <motion.div
+                      className="w-32 h-32 rounded-full bg-gradient-to-br from-gray-600 to-gray-800 border-4 border-blue-400 flex items-center justify-center"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <i className="fas fa-user text-gray-400 text-4xl"></i>
+                    </motion.div>
+                  )}
                   <motion.div
                     className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full p-3"
                     whileHover={{ scale: 1.2, rotate: 360 }}

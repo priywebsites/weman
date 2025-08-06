@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import image12 from "@assets/12_1754520296142.png";
+import image13 from "@assets/13_1754520296143.png";
+import image14 from "@assets/14_1754520296143.png";
+import image15 from "@assets/15_1754520296143.png";
 
 export default function PortfolioSection() {
   const ref = useRef(null);
@@ -8,30 +12,30 @@ export default function PortfolioSection() {
 
   const portfolioItems = [
     {
-      image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      title: "Low Fade",
-      alt: "Low fade haircut",
+      image: image12,
+      title: "Fresh Fade",
+      alt: "Fresh fade and styling",
       description: "Clean precision fades that define modern style",
       barber: "Sarmad Jaafar"
     },
     {
-      image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      title: "Custom Design",
-      alt: "Custom hair design",
+      image: image13,
+      title: "Precision Cut",
+      alt: "Precision cut and design",
       description: "Artistic patterns and creative line work",
       barber: "Yamen"
     },
     {
-      image: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      title: "Line Up",
-      alt: "Line up haircut",
+      image: image14,
+      title: "Modern Style",
+      alt: "Modern styling technique",
       description: "Sharp edges and perfect symmetry",
       barber: "Eli Rico-Torres"
     },
     {
-      image: "https://images.unsplash.com/photo-1615992174118-9b8e9be025e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-      title: "Youth Cut",
-      alt: "Youth haircut",
+      image: image15,
+      title: "Clean Fade",
+      alt: "Clean fade and beard trim",
       description: "Fresh styles for the next generation",
       barber: "2flyybrandoncutz"
     }

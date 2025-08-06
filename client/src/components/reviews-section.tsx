@@ -62,21 +62,18 @@ export default function ReviewsSection() {
     <section id="reviews" className="py-20 relative overflow-hidden" ref={ref}>
       <div className="absolute inset-0 premium-gradient-1"></div>
       
-      {/* Animated star particles */}
+      {/* Animated particles (no stars) */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute text-yellow-400 opacity-20"
+            className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-20"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              fontSize: `${0.5 + Math.random() * 1}rem`,
               animation: `particle-float ${6 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 2}s`
             }}
-          >
-            ⭐
-          </motion.div>
+          />
         ))}
       </div>
       <div className="relative z-10 max-w-4xl mx-auto px-4">

@@ -33,16 +33,12 @@ export default function HeroSection() {
       
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
         <motion.h1
-          initial={{ opacity: 0, y: 100, scale: 0.8, rotateX: -30 }}
-          animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-          transition={{ duration: 1.5, delay: 0.3, ease: "backOut" }}
-          className="text-6xl md:text-8xl font-black mb-6 glass-text leading-tight relative"
-          style={{ animation: "float 8s ease-in-out infinite 1s, glass-shine 6s ease infinite" }}
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="text-6xl md:text-8xl font-black mb-6 hero-title-gradient leading-tight"
         >
-          <span className="relative">
-            WeMen Styles Barbershop
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 opacity-0" style={{ animation: "shimmer 3s ease infinite" }}></div>
-          </span>
+          WeMen Styles Barbershop
         </motion.h1>
         
         <motion.p
