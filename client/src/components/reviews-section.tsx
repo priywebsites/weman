@@ -1,114 +1,181 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
 
 export default function ReviewsSection() {
   const ref = useRef(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [currentIndex, setCurrentIndex] = useState(0);
 
   const reviews = [
     {
       text: "Barbers here actually listen to what you want.",
-      author: "Marcus D."
+      author: "Marcus D.",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
     },
     {
       text: "Real clean cuts, super chill atmosphere.",
-      author: "Carlos R."
+      author: "Carlos R.",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
     },
     {
       text: "They're precise and professional — I keep coming back.",
-      author: "Ahmed K."
+      author: "Ahmed K.",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
     },
     {
       text: "Finally found my go-to spot in Anaheim!",
-      author: "David L."
+      author: "David L.",
+      rating: 5,
+      avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&face=center"
     }
   ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (carouselRef.current) {
-        const cardWidth = 332; // card width + gap
-        const nextIndex = (currentIndex + 1) % reviews.length;
-        setCurrentIndex(nextIndex);
-        carouselRef.current.scrollTo({
-          left: nextIndex * cardWidth,
-          behavior: 'smooth'
-        });
-      }
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [currentIndex, reviews.length]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
+        staggerChildren: 0.4,
+        delayChildren: 0.2
       }
     }
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
+    hidden: { opacity: 0, x: -100, scale: 0.8, rotate: -5 },
+    visible: (index: number) => ({
       opacity: 1,
-      y: 0,
+      x: 0,
+      scale: 1,
+      rotate: 0,
       transition: {
-        duration: 0.6,
-        ease: "easeOut"
+        duration: 0.8,
+        delay: index * 0.2,
+        ease: "backOut",
+        scale: {
+          duration: 0.6
+        }
       }
-    }
+    })
   };
 
   return (
     <section id="reviews" className="py-20 relative overflow-hidden" ref={ref}>
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-black to-gray-800"></div>
-      <div className="relative z-10 max-w-6xl mx-auto px-4">
+      <div className="relative z-10 max-w-4xl mx-auto px-4">
         <div className="text-center mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 30, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.8 }}
+            transition={{ duration: 1, ease: "backOut" }}
             className="text-5xl font-black mb-8 hero-title-gradient"
           >
             What Our Clients Say
           </motion.h2>
           <motion.div
             initial={{ opacity: 0, width: 0 }}
-            animate={isInView ? { opacity: 1, width: "6rem" } : { opacity: 0, width: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="h-1 bg-gradient-to-r from-blue-500 to-blue-400 mx-auto rounded-full"
+            animate={isInView ? { opacity: 1, width: "10rem" } : { opacity: 0, width: 0 }}
+            transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
+            className="h-1 bg-gradient-to-r from-blue-500 via-yellow-400 to-blue-500 mx-auto rounded-full"
+            style={{ animation: "pulse-glow 2s ease infinite" }}
           ></motion.div>
         </div>
         
         <motion.div
-          ref={carouselRef}
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="reviews-container flex gap-8 overflow-x-auto pb-4 scrollbar-hide"
+          className="space-y-8"
         >
           {reviews.map((review, index) => (
             <motion.div
               key={index}
+              custom={index}
               variants={cardVariants}
-              className="review-card bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-3xl border border-gray-700 hover:border-blue-500 transition-all duration-300 transform hover:scale-105 flex-shrink-0"
+              className="premium-card p-8 rounded-3xl transform hover:scale-105 transition-all duration-500"
+              style={{ 
+                animation: isInView ? `float 8s ease-in-out infinite ${index * 1}s` : "none" 
+              }}
             >
-              <div className="flex mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <i key={i} className="fas fa-star text-yellow-400"></i>
-                ))}
+              <div className="flex flex-col md:flex-row items-center gap-6">
+                <motion.div 
+                  className="relative"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <img
+                    src={review.avatar}
+                    alt={review.author}
+                    className="w-20 h-20 rounded-full object-cover border-4 border-blue-400"
+                  />
+                  <motion.div
+                    className="absolute -bottom-2 -right-2 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full p-2"
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <i className="fas fa-crown text-white text-sm"></i>
+                  </motion.div>
+                </motion.div>
+                
+                <div className="flex-1 text-center md:text-left">
+                  <motion.div 
+                    className="flex justify-center md:justify-start mb-4"
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    {[...Array(review.rating)].map((_, i) => (
+                      <motion.i 
+                        key={i} 
+                        className="fas fa-star text-yellow-400 text-xl"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.1 + 0.5, duration: 0.3 }}
+                        whileHover={{ scale: 1.3, rotate: 360 }}
+                      />
+                    ))}
+                  </motion.div>
+                  
+                  <motion.p 
+                    className="text-xl mb-4 italic text-gray-200 leading-relaxed"
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    "{review.text}"
+                  </motion.p>
+                  
+                  <motion.p 
+                    className="text-blue-400 font-bold text-lg"
+                    whileHover={{ scale: 1.05, color: "#60a5fa" }}
+                  >
+                    - {review.author}
+                  </motion.p>
+                </div>
               </div>
-              <p className="text-lg mb-4 italic">"{review.text}"</p>
-              <p className="text-blue-400 font-semibold">- {review.author}</p>
             </motion.div>
           ))}
+        </motion.div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 50, scale: 0.8 }}
+          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.8 }}
+          transition={{ duration: 1, delay: 2, ease: "backOut" }}
+          className="text-center mt-16"
+        >
+          <motion.p 
+            className="text-2xl font-bold text-gray-300 mb-6"
+            whileHover={{ scale: 1.05 }}
+          >
+            Join hundreds of satisfied clients!
+          </motion.p>
+          <a
+            href="tel:+17148294692"
+            className="inline-block bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-12 py-5 rounded-full text-xl font-bold transition-all duration-500 hover:scale-110 glowing-border"
+            style={{ animation: "pulse-glow 2s ease infinite" }}
+          >
+            <i className="fas fa-star mr-3"></i>
+            Experience Premium Service
+          </a>
         </motion.div>
       </div>
     </section>

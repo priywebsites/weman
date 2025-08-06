@@ -84,18 +84,26 @@ export default function Footer() {
           >
             <h3 className="text-2xl font-bold mb-6 hero-title-gradient">Follow Us</h3>
             <div className="flex space-x-4">
-              <a
-                href="#"
-                className="text-2xl hover:text-blue-400 transition-all duration-300 hover:scale-110 glowing-border p-3 rounded-full"
+              <motion.a
+                href="https://www.instagram.com/wemenstyles_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-2xl hover:text-blue-400 transition-all duration-500 glowing-border p-4 rounded-full bg-gradient-to-r from-gray-800 to-gray-700"
+                whileHover={{ scale: 1.2, rotate: 360 }}
+                whileTap={{ scale: 0.9 }}
+                style={{ animation: "pulse-glow 3s ease infinite" }}
               >
                 <i className="fab fa-instagram"></i>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="#"
-                className="text-2xl hover:text-blue-400 transition-all duration-300 hover:scale-110 glowing-border p-3 rounded-full"
+                className="text-2xl hover:text-blue-400 transition-all duration-500 glowing-border p-4 rounded-full bg-gradient-to-r from-gray-800 to-gray-700"
+                whileHover={{ scale: 1.2, rotate: -360 }}
+                whileTap={{ scale: 0.9 }}
+                style={{ animation: "pulse-glow 3s ease infinite 1s" }}
               >
                 <i className="fab fa-tiktok"></i>
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         </div>

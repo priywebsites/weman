@@ -30,15 +30,17 @@ export default function AboutSection() {
   };
 
   const iconVariants = {
-    hidden: { opacity: 0, scale: 0.3 },
-    visible: {
+    hidden: { opacity: 0, scale: 0.3, rotate: -180 },
+    visible: (index: number) => ({
       opacity: 1,
       scale: 1,
+      rotate: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.8,
+        delay: index * 0.2,
         ease: "backOut"
       }
-    }
+    })
   };
 
   return (
@@ -83,17 +85,47 @@ export default function AboutSection() {
               variants={containerVariants}
               className="grid grid-cols-3 gap-6 mt-12"
             >
-              <motion.div variants={iconVariants} className="text-center">
-                <i className="fas fa-cut text-4xl text-blue-400 mb-4 block"></i>
-                <p className="font-semibold">Precision Cuts</p>
+              <motion.div 
+                custom={0}
+                variants={iconVariants} 
+                className="text-center p-6 rounded-2xl premium-card"
+                whileHover={{ y: -10, scale: 1.05 }}
+                style={{ animation: isInView ? "float 6s ease-in-out infinite" : "none" }}
+              >
+                <motion.i 
+                  className="fas fa-cut text-5xl text-blue-400 mb-4 block"
+                  whileHover={{ rotate: 360, scale: 1.2 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <p className="font-bold text-lg">Precision Cuts</p>
               </motion.div>
-              <motion.div variants={iconVariants} className="text-center">
-                <i className="fas fa-spa text-4xl text-blue-400 mb-4 block"></i>
-                <p className="font-semibold">Premium Care</p>
+              <motion.div 
+                custom={1}
+                variants={iconVariants} 
+                className="text-center p-6 rounded-2xl premium-card"
+                whileHover={{ y: -10, scale: 1.05 }}
+                style={{ animation: isInView ? "float 6s ease-in-out infinite 2s" : "none" }}
+              >
+                <motion.i 
+                  className="fas fa-spa text-5xl text-blue-400 mb-4 block"
+                  whileHover={{ rotate: -360, scale: 1.2 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <p className="font-bold text-lg">Premium Care</p>
               </motion.div>
-              <motion.div variants={iconVariants} className="text-center">
-                <i className="fas fa-crown text-4xl text-blue-400 mb-4 block"></i>
-                <p className="font-semibold">Royal Treatment</p>
+              <motion.div 
+                custom={2}
+                variants={iconVariants} 
+                className="text-center p-6 rounded-2xl premium-card"
+                whileHover={{ y: -10, scale: 1.05 }}
+                style={{ animation: isInView ? "float 6s ease-in-out infinite 4s" : "none" }}
+              >
+                <motion.i 
+                  className="fas fa-crown text-5xl text-blue-400 mb-4 block"
+                  whileHover={{ rotate: 360, scale: 1.2 }}
+                  transition={{ duration: 0.5 }}
+                />
+                <p className="font-bold text-lg">Royal Treatment</p>
               </motion.div>
             </motion.div>
           </motion.div>

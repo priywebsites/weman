@@ -22,11 +22,15 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: "backOut" }}
       className={`fixed w-full top-0 z-50 transition-all duration-500 ${
         scrolled ? "py-2" : "py-4"
       }`}
+      style={{ 
+        animation: scrolled ? "float 4s ease-in-out infinite" : "none" 
+      }}
     >
       <div className="navbar-bg mx-4 rounded-2xl px-6 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -67,12 +71,20 @@ export default function Navbar() {
             </button>
           </div>
           
-          <a
+          <motion.a
             href="tel:+17148294692"
-            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:scale-105 glowing-border"
+            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-6 py-3 rounded-full font-semibold transition-all duration-500 glowing-border"
+            whileHover={{ 
+              scale: 1.1, 
+              rotate: 2,
+              boxShadow: "0 0 30px rgba(59, 130, 246, 0.5)" 
+            }}
+            whileTap={{ scale: 0.95 }}
+            style={{ animation: "pulse-glow 3s ease infinite" }}
           >
+            <i className="fas fa-calendar-alt mr-2"></i>
             Book Now
-          </a>
+          </motion.a>
         </div>
       </div>
     </motion.nav>
